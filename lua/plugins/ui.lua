@@ -17,8 +17,6 @@ vim.pack.add({ "https://github.com/sphamba/smear-cursor.nvim" })
 require("smear_cursor").setup({})
 vim.pack.add({ "https://github.com/rachartier/tiny-glimmer.nvim" })
 require("tiny-glimmer").setup()
-vim.pack.add({ "https://github.com/petertriho/nvim-scrollbar" })
-require("scrollbar").setup()
 vim.pack.add({ "https://github.com/folke/which-key.nvim" })
 require("which-key").setup({})
 vim.keymap.set("n", "<leader>?", function()
@@ -28,6 +26,9 @@ end, { desc = "Buffer Local Keymaps (which-key)" })
 vim.pack.add({ "https://github.com/rcarriga/nvim-notify" })
 
 vim.pack.add({ "https://github.com/folke/noice.nvim" })
+
+vim.pack.add({ "https://github.com/mihovilrak/scroll.nvim" })
+
 
 require("noice").setup({
     lsp = {
