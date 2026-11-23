@@ -1,12 +1,23 @@
 -- vim.pack.add { { src = "https://github.com/catppuccin/nvim", name = "catppuccin" } }
 --
-vim.pack.add { { src = "https://github.com/Mofiqul/vscode.nvim", name = "vscode" } }
+-- vim.pack.add { { src = "https://github.com/Mofiqul/vscode.nvim", name = "vscode" } }
+--
+vim.pack.add({ "https://github.com/ellisonleao/gruvbox.nvim" })
+require("gruvbox").setup()
 
-vim.cmd.colorscheme "vscode"
+vim.cmd.colorscheme("gruvbox")
 
 vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" })
 require("lualine").setup({
-    options = { theme = "vscode" },
+    options = { theme = "gruvbox" },
+    sections = {
+        lualine_z = {
+            "location",
+            {
+                require("opencode").statusline,
+            },
+        },
+    },
 })
 vim.pack.add({ "https://github.com/mawkler/modicator.nvim" })
 require("modicator").setup({
