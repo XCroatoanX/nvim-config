@@ -2,14 +2,16 @@
 --
 -- vim.pack.add { { src = "https://github.com/Mofiqul/vscode.nvim", name = "vscode" } }
 --
-vim.pack.add({ "https://github.com/ellisonleao/gruvbox.nvim" })
-require("gruvbox").setup()
+vim.pack.add({ "https://github.com/sainnhe/gruvbox-material" })
+vim.cmd("packadd! gruvbox-material")
+vim.g.gruvbox_material_dim_inactive_windows = 1
+vim.g.gruvbox_material_better_performance = 1
+vim.cmd.colorscheme("gruvbox-material")
 
-vim.cmd.colorscheme("gruvbox")
 
 vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" })
 require("lualine").setup({
-    options = { theme = "gruvbox" },
+    options = { theme = "gruvbox-material" },
     sections = {
         lualine_z = {
             "location",
@@ -33,6 +35,12 @@ require("which-key").setup({})
 vim.keymap.set("n", "<leader>?", function()
     require("which-key").show({ global = false })
 end, { desc = "Buffer Local Keymaps (which-key)" })
+
+-- pack-ui.nvim: floating UI for the native vim.pack manager.
+-- Registers a which-key menu under the <leader>p prefix:
+--   <leader>ps -> :PackStatus    (read-only overview of all plugins)
+--   <leader>pU -> :PackUpdateAll (apply every available update)
+require("pack_ui").setup()
 
 vim.pack.add({ "https://github.com/rcarriga/nvim-notify" })
 
