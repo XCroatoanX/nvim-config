@@ -14,7 +14,7 @@ For this configuration to run flawlessly, ensure the following native binaries a
 
 ## Installation & Setup
 
-1. Make sure you have Neovim (v0.12+) installed.
+1. Make sure you have Neovim (v0.13+) installed.
 2. Clone this repository directly into your Neovim configuration directory:
 
    Linux / macOS:
@@ -30,7 +30,7 @@ For this configuration to run flawlessly, ensure the following native binaries a
 ## Component Cheatsheet
 
 ### 📂 File Management (nvim-tree)
-* Ctrl + e : Toggle file tree sidebar explorer.
+* Alt + e : Toggle file tree sidebar explorer.
 * a : Create a new file or directory inside the active folder.
 * r : Rename a file or folder.
 * Enter : Open selected file or expand directory tree.

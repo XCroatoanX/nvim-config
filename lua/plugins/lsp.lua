@@ -23,19 +23,18 @@ vim.lsp.config("yamlls", {
     },
 })
 
-if vim.fn.executable("copilot-language-server") == 1 then
-    vim.lsp.config("copilot", {
-        capabilities = capabilities,
-        workspace_required = false,
-        settings = {
-            telemetry = {
-                telemetryLevel = "off",
-            }
-        }
-    })
-end
-
+vim.lsp.config("copilot", {
+    capabilities = capabilities,
+    workspace_required = false,
+    settings = {
+        telemetry = {
+            telemetryLevel = "off",
+        },
+    },
+})
 
 mason_lspconfig.setup({
     ensure_installed = { "yamlls", "copilot" },
 })
+
+vim.lsp.enable({ "lua_ls", "copilot" })

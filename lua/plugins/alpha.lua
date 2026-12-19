@@ -182,6 +182,6 @@ alpha.setup(dashboard.config)
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "alpha",
     callback = function(ev)
-        vim.keymap.set("n", "<leader>ah", "<cmd>AlphaAsciiNext<CR>", { buffer = ev.buf, desc = "Next header image" })
+        vim.keymap.set("n", "<leader>ah", "<cmd>AlphaAsciiNext<CR>", { buf = ev.buf, desc = "Next header image" })
     end,
 })

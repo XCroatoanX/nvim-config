@@ -2,6 +2,9 @@
 vim.diagnostic.config({
     severity_sort = true,
     update_in_insert = false,
+    virtual_lines = {
+        current_line = true, -- Only show virtual lines for current cursor line
+    },
     virtual_text = {
         spacing = 2,
         source = "if_many",

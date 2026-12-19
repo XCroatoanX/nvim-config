@@ -19,6 +19,7 @@ local options = {
     updatetime = 250,
     timeoutlen = 300,
     mousemoveevent = true,
+    autoread = true,
 }
 
 for k, v in pairs(options) do
@@ -29,9 +30,6 @@ end
 vim.opt.listchars:append({ space = ' ', trail = '»' })
 
 vim.o.autowriteall = true
-
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
 
 vim.api.nvim_create_autocmd({ "InsertLeave", "TextChanged" }, {
     pattern = "*",

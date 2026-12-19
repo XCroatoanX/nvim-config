@@ -65,8 +65,6 @@ vim.api.nvim_create_autocmd('User', {
         end
     end,
 })
-vim.opt.autoread = true
-
 
 vim.keymap.set({ "n", "x" }, "<C-a>", function() require("opencode").ask("@this: ") end, { desc = "Ask OpenCode…" })
 vim.keymap.set({ "n", "x" }, "<C-x>", function() require("opencode").select() end, { desc = "Select OpenCode…" })

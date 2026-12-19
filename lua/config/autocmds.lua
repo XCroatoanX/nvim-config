@@ -11,13 +11,6 @@ vim.api.nvim_create_autocmd("FocusLost", {
     end,
 })
 
--- Diagnostics configuration
-vim.diagnostic.config({
-    virtual_lines = {
-        current_line = true, -- Only show virtual lines for current cursor line
-    },
-})
-
 vim.filetype.add({
     extension = {
         tf = 'terraform',
@@ -27,30 +20,14 @@ vim.filetype.add({
 })
 
 -- =============================================================================
--- 2. LSP Initialization (Neovim 0.11+ Native)
--- =============================================================================
-
--- Configure built-in LSP clients
-vim.lsp.config('copilot', {
-    settings = {
-        telemetry = {
-            telemetryLevel = "off",
-        },
-    },
-})
-
--- Start your LSP servers
-vim.lsp.enable({ 'lua_ls', 'copilot' })
-
--- =============================================================================
--- 3. Unified LspAttach Autocommands & Keymaps
+-- 2. Unified LspAttach Autocommands & Keymaps
 -- =============================================================================
 
 local lsp_group = vim.api.nvim_create_augroup("nvim_lsp_config", { clear = true })
 
 -- Helper to set buffer-local keymaps cleanly
 local function buffer_map(bufnr, mode, lhs, rhs, desc, opts)
-    vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", { buffer = bufnr, desc = desc }, opts or {}))
+    vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", { buf = bufnr, desc = desc }, opts or {}))
 end
 
 -- Helper to toggle optional LSP features
@@ -145,19 +122,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
             vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
                 group = highlight_group,
-                buffer = event.buf,
+                buf = event.buf,
                 callback = vim.lsp.buf.document_highlight,
             })
 
             vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
                 group = highlight_group,
-                buffer = event.buf,
+                buf = event.buf,
                 callback = vim.lsp.buf.clear_references,
             })
 
             vim.api.nvim_create_autocmd("LspDetach", {
                 group = lsp_group,
-                buffer = event.buf,
+                buf = event.buf,
                 callback = function()
                     vim.lsp.buf.clear_references()
                     pcall(vim.api.nvim_del_augroup_by_id, highlight_group)
@@ -188,7 +165,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
             -- Auto-format on save
             vim.api.nvim_create_autocmd("BufWritePre", {
                 group = lsp_group,
-                buffer = event.buf,
+                buf = event.buf,
                 callback = function()
                     vim.lsp.buf.format({ bufnr = event.buf, id = client.id, async = false })
                 end,
